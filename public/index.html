@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Offline-first Tracker</title>
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Offline Tracker</h1>
+    <div class="header-info">
+      <span id="networkStatus" class="badge online">Онлайн</span>
+      <span id="queueCount" class="badge queue">В очереди: 0</span>
+      <button id="syncBtn">Синхронизировать сейчас</button>
+    </div>
+  </header>
+
+  <main>
+    <form id="taskForm" class="task-form">
+      <input type="text" id="taskTitle" placeholder="Название задачи..." required />
+      <select id="taskPriority">
+        <option value="normal">Обычный</option>
+        <option value="high">Высокий</option>
+        <option value="low">Низкий</option>
+      </select>
+      <button type="submit">Добавить</button>
+    </form>
+
+    <ul id="taskList" class="task-list"></ul>
+
+    <section class="log-block">
+      <h3>Лог синхронизации</h3>
+      <ul id="syncLog"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
